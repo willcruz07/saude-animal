@@ -29,13 +29,7 @@ export default function Dashboard() {
     };
   }, [startListenerCostumers]);
 
-  const formatCurrency = (value: number) => {
-    return new Intl.NumberFormat('pt-BR', {
-      style: 'currency',
-      currency: 'BRL',
-      minimumFractionDigits: 0,
-    }).format(value);
-  };
+  // Removido: função formatCurrency não utilizada
 
   const getPeriodAppointments = () => {
     switch (selectedPeriod) {

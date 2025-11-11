@@ -66,7 +66,9 @@ export default function AppointmentDetailsDialog({ open, appointment, onOpenChan
     if (!appointment?.tutor.phone) return;
     try {
       await navigator.clipboard.writeText(appointment.tutor.phone);
-    } catch {}
+    } catch (e) {
+      console.error('Falha ao copiar telefone para a área de transferência:', e);
+    }
   };
 
   const telHref = appointment?.tutor.phone ? `tel:${appointment.tutor.phone}` : undefined;
@@ -87,22 +89,7 @@ export default function AppointmentDetailsDialog({ open, appointment, onOpenChan
     }
   };
 
-  const procedureLabel = (type: Appointment['procedure']['type']) => {
-    switch (type) {
-      case 'CONSULTATION':
-        return 'Consulta';
-      case 'VACCINATION':
-        return 'Vacinação';
-      case 'GROOMING':
-        return 'Banho e tosa';
-      case 'SURGERY':
-        return 'Cirurgia';
-      case 'EXAM':
-        return 'Exame';
-      default:
-        return String(type);
-    }
-  };
+  // Removido: procedureLabel não utilizado
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>

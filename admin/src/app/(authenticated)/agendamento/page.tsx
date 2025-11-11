@@ -3,6 +3,7 @@
 import { useCallback, useState } from 'react';
 
 import { Button } from '@/components/Button';
+import { Select } from '@/components/Select';
 import {
   Calendar,
   CalendarCurrentDate,
@@ -17,21 +18,31 @@ import {
 } from '@/components/FullCalendar';
 import { Card } from '@/components/ui/card';
 
-import { useNavigation } from '@/hook/useNavigation';
-import { ROUTES } from '@/paths';
 import { CalendarDays, ChevronLeft, ChevronRight } from 'lucide-react';
 
 import { ISchedulingDataProps, ModalScheduling } from './components/modal-scheduling';
 
 export default function Scheduling() {
-  const { navigateTo } = useNavigation();
-
   const [modalSchedule, setModalSchedule] = useState<{ isVisible: boolean; data?: ISchedulingDataProps }>({
     isVisible: false,
   });
+  const [unity, setUnity] = useState<string>('TODOS');
 
   const handleSetScheduling = useCallback(() => {
-    navigateTo(ROUTES.AUTHENTICATED.SCHEDULING_DETAILS('new'));
+    const now = new Date();
+    setModalSchedule({
+      isVisible: true,
+      data: {
+        id: 'new',
+        start: now,
+        end: new Date(now.getTime() + 60 * 60 * 1000),
+        title: '',
+        description: '',
+        status: 'Pendente',
+        unity: 'TERESOPOLIS',
+        observation: '',
+      },
+    });
   }, []);
 
   const handleCellClick = useCallback((date: Date, event?: CalendarEvent) => {
@@ -46,7 +57,6 @@ export default function Scheduling() {
         status: event?.status ? event?.status : 'Pendente',
         unity: event?.unity ? event?.unity : 'TERESOPOLIS',
         observation: event?.observation ? event?.observation : '',
-        patient: event?.patient ? event?.patient : undefined,
       },
     });
   }, []);
@@ -54,7 +64,7 @@ export default function Scheduling() {
   return (
     <>
       <div style={{ maxHeight: 'calc(100% - 12rem)' }} className="flex h-full flex-1 flex-col gap-4 pt-6">
-        <Calendar onCellClick={handleCellClick} disablePastDays={false} hideEvents={false}>
+        <Calendar onCellClick={handleCellClick} disablePastDays={false} hideEvents={false} unity={unity}>
           <div style={{ height: 'calc(100vh - 9.5rem)' }} className="flex flex-col gap-4">
             <Card>
               <div className="flex items-center justify-between pr-4">
@@ -88,10 +98,23 @@ export default function Scheduling() {
                       Mês
                     </CalendarViewTrigger>
                   </div>
+                  <div className="ml-4">
+                    <Select
+                      className="w-56"
+                      label="Unidade"
+                      options={[
+                        { label: 'Todos', value: 'TODOS' },
+                        { label: 'Barra da tijuca', value: 'BARRA_DA_TIJUCA' },
+                        { label: 'Magé', value: 'MAGE' },
+                        { label: 'Teresópolis', value: 'TERESOPOLIS' },
+                      ]}
+                      value={unity}
+                      onChange={(v) => setUnity(v)}
+                    />
+                  </div>
                 </div>
 
                 <Button
-                  variant="primary"
                   onClick={handleSetScheduling}
                   className="w-56 bg-nort-primary hover:bg-nort-primary hover:brightness-90"
                   lefIcon={<CalendarDays className="mr-3" />}

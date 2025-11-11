@@ -10,7 +10,7 @@ import { Input } from '@/components/Input';
 
 import { useMessages } from '@/hook/useMessages';
 import { useNavigation } from '@/hook/useNavigation';
-import { ROUTES } from '@/paths';
+import { KEYS, ROUTES } from '@/paths';
 import { useAuth } from '@/store/useAuth';
 import { ISignInPayload } from '@/store/useAuth/types';
 import { useFormik } from 'formik';
@@ -39,18 +39,8 @@ export default function SignIn() {
       // Login mockado para ambiente administrativo
       if (data.email === 'test@email.com' && data.password === '123456') {
         try {
-          // Define cookie de sessão simples (não httpOnly) para liberar rotas autenticadas via middleware
-          const expires = new Date(Date.now() + 24 * 60 * 60 * 1000).toUTCString();
-          document.cookie = `saude_animal_session=mock_token_admin; expires=${expires}; path=/`;
+          document.cookie = KEYS.COOKIES.USER_SESSIONS;
 
-          // onShowMessage({
-          //   isVisible: true,
-          //   title: 'Login realizado',
-          //   description: 'Bem-vindo ao painel administrativo!',
-          //   buttonText: 'Entrar',
-          //   type: 'MESSAGE',
-          //   messageType: 'success',
-          // });
 
           setTimeout(() => {
             router.replace(ROUTES.AUTHENTICATED.DASHBOARD);

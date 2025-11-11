@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 
 import { Button } from "@/components/Button";
 import { CardContainer } from "@/components/CardContainer";
@@ -10,57 +10,50 @@ import { Tooltip } from "@/components/Tooltip";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 
-import { useMessages } from "@/hook/useMessages";
-import { useAuth } from "@/store/useAuth";
-import { usePets } from "@/store/usePets";
-import { IPet } from "@/store/usePets/types";
 import { Trash2, NotebookPen, PawPrint } from "lucide-react";
 
 import * as Yup from "yup";
 import { Formik } from "formik";
 
+type Pet = {
+  id: string;
+  name: string;
+  species: "dog" | "cat" | "other";
+  breed?: string;
+  weightKg?: number;
+  tutorName?: string;
+};
+
+function seedPets(): Pet[] {
+  return [
+    { id: "p1", name: "Rex", species: "dog", breed: "Labrador", weightKg: 28.5, tutorName: "Ana Paula Souza" },
+    { id: "p2", name: "Mimi", species: "cat", breed: "Siamês", weightKg: 4.2, tutorName: "Carlos Henrique" },
+    { id: "p3", name: "Thor", species: "dog", breed: "Pitbull", weightKg: 30.0, tutorName: "João Pedro Alves" },
+    { id: "p4", name: "Lua", species: "cat", breed: "SRD", weightKg: 3.5, tutorName: "Mariana Lima" },
+  ];
+}
+
 const columns = [
-  {
-    accessorKey: "name",
-    header: "Nome",
-    cell: ({ row }: any) => <span>{row?.original?.name}</span>,
-  },
-  {
-    accessorKey: "species",
-    header: "Espécie",
-    cell: ({ row }: any) => <span>{row?.original?.species}</span>,
-  },
-  {
-    accessorKey: "breed",
-    header: "Raça",
-    cell: ({ row }: any) => <span>{row?.original?.breed ?? "-"}</span>,
-  },
-  {
-    accessorKey: "tutorName",
-    header: "Tutor",
-    cell: ({ row }: any) => <span>{row?.original?.tutorName ?? "-"}</span>,
-  },
+  { accessorKey: "name", header: "Nome", cell: ({ row }: any) => <span>{row?.original?.name}</span> },
+  { accessorKey: "species", header: "Espécie", cell: ({ row }: any) => <span>{row?.original?.species}</span> },
+  { accessorKey: "breed", header: "Raça", cell: ({ row }: any) => <span>{row?.original?.breed ?? "-"}</span> },
+  { accessorKey: "weightKg", header: "Peso (kg)", cell: ({ row }: any) => <span>{row?.original?.weightKg ?? "-"}</span> },
+  { accessorKey: "tutorName", header: "Tutor", cell: ({ row }: any) => <span>{row?.original?.tutorName ?? "-"}</span> },
 ];
 
 const schema = Yup.object().shape({
   name: Yup.string().required("Informe o nome do pet"),
-  species: Yup.mixed<IPet["species"]>().oneOf(["dog", "cat", "other"]).required("Informe a espécie"),
+  species: Yup.mixed<Pet["species"]>().oneOf(["dog", "cat", "other"]).required("Informe a espécie"),
   breed: Yup.string().optional(),
+  weightKg: Yup.number().optional(),
   tutorName: Yup.string().optional(),
 });
 
 export default function PetsPage() {
-  const { onShowMessage } = useMessages();
-  const { startListenerPets, pets, deletePet, setPet } = usePets();
-  const { currentUser } = useAuth();
+  const [pets, setPets] = useState<Pet[]>(() => seedPets());
 
   const [search, setSearch] = useState("");
-  const [modal, setModal] = useState<{ isVisible: boolean; data?: IPet }>({ isVisible: false });
-
-  useEffect(() => {
-    const unsubscribe = startListenerPets();
-    return () => (unsubscribe ? unsubscribe() : undefined);
-  }, [currentUser]);
+  const [modal, setModal] = useState<{ isVisible: boolean; data?: Pet }>({ isVisible: false });
 
   const filteredPets = useMemo(
     () =>
@@ -75,15 +68,12 @@ export default function PetsPage() {
     [pets, search]
   );
 
-  const handleDelete = async (pet: IPet) => {
-    await deletePet(pet.id);
-    onShowMessage({
-      type: "MESSAGE",
-      title: "Atenção!",
-      description: "Pet deletado com sucesso",
-      buttonText: "Ok",
-      isVisible: true,
-    });
+  const handleDelete = (pet: Pet) => {
+    if (typeof window !== "undefined") {
+      const ok = window.confirm(`Deseja realmente deletar o pet ${pet.name}?`);
+      if (!ok) return;
+    }
+    setPets((prev) => prev.filter((p) => p.id !== pet.id));
   };
 
   return (
@@ -99,7 +89,7 @@ export default function PetsPage() {
             lefIcon={<PawPrint className="mr-2 size-5" />}
             className="mb-2 h-11"
             label="Cadastrar"
-            onClick={() => setModal((pS) => ({ ...pS, isVisible: true }))}
+            onClick={() => setModal((pS) => ({ ...pS, isVisible: true, data: undefined }))}
           />
         </div>
       </div>
@@ -128,14 +118,7 @@ export default function PetsPage() {
                   <Tooltip label="Excluir">
                     <Trash2
                       onClick={() => {
-                        onShowMessage({
-                          type: "QUESTION",
-                          title: "Atenção!",
-                          description: `Deseja realmente deletar o pet ${row.name} ?`,
-                          messageType: "error",
-                          isVisible: true,
-                          onConfirm: () => handleDelete(row as any),
-                        });
+                        handleDelete(row as any);
                       }}
                       className="size-5 cursor-pointer text-slate-500"
                     />
@@ -143,7 +126,7 @@ export default function PetsPage() {
 
                   <Tooltip label="Editar">
                     <NotebookPen
-                      onClick={() => setModal((pS) => ({ ...pS, isVisible: true, data: row as any }))}
+                      onClick={() => setModal((pS) => ({ ...pS, isVisible: true, data: row as Pet }))}
                       className="size-5 cursor-pointer text-slate-500"
                     />
                   </Tooltip>
@@ -166,20 +149,21 @@ export default function PetsPage() {
               name: modal?.data?.name ?? "",
               species: modal?.data?.species ?? "dog",
               breed: modal?.data?.breed ?? "",
+              weightKg: modal?.data?.weightKg ?? undefined,
               tutorName: modal?.data?.tutorName ?? "",
-            } as IPet}
+            } as Pet}
             validationSchema={schema}
             onSubmit={async (values, { setSubmitting }) => {
-              await setPet(values);
+              setPets((prev) => {
+                const exists = prev.some((p) => p.id === values.id && values.id);
+                if (exists) {
+                  return prev.map((p) => (p.id === values.id ? { ...p, ...values } : p));
+                }
+                const newId = `p${Math.max(0, ...prev.map((p) => parseInt(p.id.replace(/\D/g, "") || "0"))) + 1}`;
+                return [...prev, { ...values, id: values.id || newId }];
+              });
               setSubmitting(false);
               setModal((pS) => ({ ...pS, isVisible: false, data: undefined }));
-              onShowMessage({
-                type: "MESSAGE",
-                title: "Sucesso",
-                description: "Pet salvo com sucesso",
-                isVisible: true,
-                buttonText: "Ok",
-              });
             }}
           >
             {({ values, errors, touched, handleChange, handleSubmit, isSubmitting }) => (
@@ -217,6 +201,17 @@ export default function PetsPage() {
                   <input
                     name="breed"
                     value={values.breed ?? ""}
+                    onChange={handleChange}
+                    className="mt-2 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                  />
+                </div>
+                <div>
+                  <Label>Peso (kg)</Label>
+                  <input
+                    type="number"
+                    step="0.1"
+                    name="weightKg"
+                    value={values.weightKg ?? ""}
                     onChange={handleChange}
                     className="mt-2 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
                   />

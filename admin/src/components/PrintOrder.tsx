@@ -218,9 +218,6 @@ export function PrintOrder({ order }: IProps) {
           .map(
             (item) => `
           <div class="item-row">
-            <div class="item-name">
-              ${item.quantity}x ${item.product.name}
-            </div>
             <div class="row">
               <span>Unit: ${formatCurrency(item.unitPrice)}</span>
               <span class="bold">${formatCurrency(item.totalPrice)}</span>

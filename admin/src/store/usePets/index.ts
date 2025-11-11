@@ -53,9 +53,9 @@ export const usePets = create<TState & TActions>((set) => ({
     const collectionRef = collection(dbFirestore, FIREBASE.COLLECTIONS.PETS(companyId));
     const unsubscribe = onSnapshot(collectionRef, (snapshot) => {
       const data: Array<IPet> = [];
-      snapshot.forEach((docItem) => {
+      snapshot.forEach((docItem: any) => {
         const d = docItem.data() as IPet;
-        data.push({ id: docItem.id, ...d });
+        data.push({...d, id: docItem.id});
       });
       set({ pets: data });
     });

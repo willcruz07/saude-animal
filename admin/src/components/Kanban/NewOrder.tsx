@@ -20,7 +20,7 @@ import { useCustomer } from '@/store/useCustomers';
 import { ICustomer } from '@/store/useCustomers/types';
 import { useOrders } from '@/store/useOrders';
 import { IOrderItem } from '@/store/useOrders/types';
-import { Trash2, Plus, Search } from 'lucide-react';
+import { Trash2, Search } from 'lucide-react';
 
 interface IProps {
   onClose(): void;
@@ -288,7 +288,7 @@ export function NewOrder({ onClose, isVisible }: IProps) {
                     orderItems.map((item) => (
                       <div key={item.productId} className="flex items-center justify-between space-x-2">
                         <div className="flex-1">
-                          <div className="text-sm font-medium">{item.product.name}</div>
+                          {/* <div className="text-sm font-medium">{item.productId}</div> */}
                           <div className="text-xs text-muted-foreground">{formatCurrency(item.unitPrice)} cada</div>
                         </div>
                         <div className="flex items-center space-x-2">

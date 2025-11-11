@@ -1,8 +1,6 @@
-import { IPatient } from '@/store/usePatients/types';
 import * as Yup from 'yup';
 
 export interface ISchedulingProps {
-  patient: IPatient | null;
   date: Date;
   status: 'Pendente' | 'Agendado' | 'Confirmado' | 'Realizado';
   observation: string;

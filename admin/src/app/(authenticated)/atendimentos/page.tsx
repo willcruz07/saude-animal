@@ -29,7 +29,7 @@ import {
 import { arrayMove, SortableContext } from '@dnd-kit/sortable';
 
 export default function AppointmentsBoardPage() {
-  const { columns, appointments, setAppointments, updateAppointmentStatus, updateAppointmentSchedule, updateAppointmentProcedure, displayMode, setDisplayMode } =
+  const { columns, appointments, setAppointments, updateAppointmentStatus, updateAppointmentSchedule, updateAppointmentProcedure, displayMode } =
     useAppointmentsBoard();
 
   const [activeColumn, setActiveColumn] = useState<Column | null>(null);

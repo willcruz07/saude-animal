@@ -11,15 +11,11 @@ import { useCompany } from '@/store/useCompany';
 import { useMenuState } from '@/store/useMenuState';
 import {
   LayoutDashboard,
-  Package,
-  UserRoundPen,
   BriefcaseBusiness,
   Newspaper,
   LogOut,
-  MessageCircleMore,
   DollarSign,
   Shield,
-  Bike,
   Stethoscope,
   User,
   PawPrint,

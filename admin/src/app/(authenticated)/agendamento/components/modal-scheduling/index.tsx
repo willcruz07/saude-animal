@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 
 import { Button } from '@/components/Button';
 import { CalendarEvent } from '@/components/FullCalendar';
@@ -6,21 +6,11 @@ import { Input } from '@/components/Input';
 import { MultiSelect } from '@/components/MultiSelect';
 import { Select } from '@/components/Select';
 import { SelectDateTimer } from '@/components/SelectDateTimer';
-import { SelectSearch } from '@/components/SelectSearch';
 import { TextArea } from '@/components/TextArea';
 import { Dialog, DialogContent, DialogFooter, DialogTitle } from '@/components/ui/dialog';
-
-import { dbFirestore } from '@/services/firebase/client-settings';
-import { Scheduling } from '@/services/firebase/firestore';
-
-import { formatFirebaseDateToDate } from '@/lib/utils';
-
-import { ModalPatient } from '@/app/(authenticated)/exames/components/ModalPatientExam';
-import { IPatient } from '@/store/usePatients/types';
 import { Separator } from '@radix-ui/react-dropdown-menu';
 import { addHours } from 'date-fns';
 import dayjs from 'dayjs';
-import { collection, onSnapshot, orderBy, query } from 'firebase/firestore';
 import { useFormik } from 'formik';
 import { CircleX, Save } from 'lucide-react';
 
@@ -29,7 +19,7 @@ import { formSchema } from '../../types';
 export interface ISchedulingDataProps
   extends Pick<
     CalendarEvent,
-    'description' | 'end' | 'observation' | 'patient' | 'start' | 'status' | 'title' | 'id' | 'unity'
+    'description' | 'end' | 'observation' | 'start' | 'status' | 'title' | 'id' | 'unity'
   > {}
 
 interface IProps {
@@ -39,46 +29,7 @@ interface IProps {
 }
 
 export function ModalScheduling({ isVisible, onClose, data }: IProps) {
-  const [patient, setPatient] = useState<Array<IPatient>>([]);
-  const [loading, setLoading] = useState(false);
-  const [modalPatient, setModalPatient] = useState<{ isVisible: boolean; data?: IPatient; orderId?: string }>({
-    isVisible: false,
-  });
-
-  useEffect(() => {
-    const q = query(collection(dbFirestore, 'patient'), orderBy('name', 'asc'));
-
-    const patientList = onSnapshot(q, (querySnapShot) => {
-      setPatient([]);
-      const patientDocs: Array<IPatient> = [];
-
-      querySnapShot.forEach((doc) => {
-        const patient = doc.data() as IPatient;
-        patientDocs.push({
-          isChild: false,
-          responsible: '',
-          id: doc.id,
-          name: patient.name,
-          phone: patient.phone,
-          sex: patient.sex,
-          linkAttachment: patient.linkAttachment ?? '',
-          email: patient.email ?? '',
-          updatedAt: formatFirebaseDateToDate(patient.updatedAt),
-        });
-      });
-
-      setPatient(patientDocs);
-    });
-
-    return () => patientList();
-  }, []);
-
-  const optPatients = useMemo(() => {
-    return patient?.map((p) => ({
-      label: p.name,
-      value: p.id,
-    }));
-  }, [patient]);
+  const [loading] = useState(false);
 
   const formik = useFormik({
     initialValues: {
@@ -106,7 +57,7 @@ export function ModalScheduling({ isVisible, onClose, data }: IProps) {
           description: data?.description ?? '',
           end: data.end,
           observation: data?.observation ?? '',
-          patient: data.patient?.id ?? '',
+          patient: '',
           start: data.start,
           status: data?.status ?? '',
         });
@@ -116,35 +67,9 @@ export function ModalScheduling({ isVisible, onClose, data }: IProps) {
 
   const handleSubmitForm = useCallback(
     async (dataForm: any) => {
-      const patientSelected = patient.find((p) => p.id == (dataForm?.patient ?? ''));
-
-      setLoading(true);
-      await (
-        data?.id == 'new'
-          ? Scheduling.CREATE({
-              ...dataForm,
-              title: dataForm.title.join(', '),
-              patient: patientSelected ?? null,
-            })
-          : Scheduling.UPDATE({
-              ...dataForm,
-              id: data?.id ?? '',
-              title: dataForm.title.join(', '),
-              patient: patientSelected ?? null,
-            })
-      )
-        .then(() => {
-          console.log('entrou');
-          onClose();
-        })
-        .catch((err) => {
-          console.log(err);
-        })
-        .finally(() => {
-          setLoading(false);
-        });
+      console.log(dataForm)
     },
-    [onClose, patient, data],
+    [onClose, data],
   );
 
   return (
@@ -205,7 +130,7 @@ export function ModalScheduling({ isVisible, onClose, data }: IProps) {
 
             <Separator />
 
-            <SelectSearch
+            {/* <SelectSearch
               className="col-span-2"
               placeholder="Selecione o paciente"
               placeholderSearch="Pesquisar por nome"
@@ -226,7 +151,7 @@ export function ModalScheduling({ isVisible, onClose, data }: IProps) {
               label="Cadastrar paciente"
               className="col-span-2 h-10"
               variant="outline"
-            />
+            /> */}
 
             <Select
               className="col-span-1"
@@ -291,7 +216,6 @@ export function ModalScheduling({ isVisible, onClose, data }: IProps) {
               />
               <Button
                 isLoading={loading}
-                variant="primary"
                 className="w-56 bg-nort-primary hover:bg-nort-primary hover:brightness-90"
                 type="button"
                 label="Salvar"
@@ -302,13 +226,6 @@ export function ModalScheduling({ isVisible, onClose, data }: IProps) {
           </form>
         </DialogContent>
       </Dialog>
-
-      <ModalPatient
-        isVisible={modalPatient.isVisible}
-        data={modalPatient?.data}
-        orderId={modalPatient?.orderId}
-        onClose={() => setModalPatient({ ...modalPatient, isVisible: false })}
-      />
     </>
   );
 }

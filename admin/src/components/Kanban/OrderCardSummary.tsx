@@ -121,10 +121,6 @@ export function OrderCardSummary({ order, isOverlay }: IProps) {
           <div className="space-y-2">
             {order.items.map((item, index) => (
               <div key={index} className="rounded bg-gray-50 p-3">
-                <div className="text-base font-medium">
-                  {item.quantity}x {item.product.name}
-                </div>
-
                 {/* Adicionais se houver */}
                 {item.addOns && item.addOns.length > 0 && (
                   <div className="mt-2 space-y-1">

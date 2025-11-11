@@ -147,9 +147,6 @@ export function OrderCard({ order, isOverlay, onPrint }: IProps) {
             {order.items.map((item, index) => (
               <div key={index} className="mb-2 flex flex-col gap-1 text-sm">
                 <div className="flex justify-between gap-2">
-                  <span className="flex-1">
-                    {item.quantity}x {item.product.name}
-                  </span>
                   <span className="font-medium">{formatCurrency(item.totalPrice)}</span>
                 </div>
                 <div className="flex flex-col text-xs">

@@ -1,10 +1,10 @@
 export const BaseRoutes = {
   Dashboard: '/dashboard',
   Atendimentos: '/atendimentos',
-  tutor: '/tutores',
+  tutor: '/tutor',
   pet: '/pets',
   procedimento: '/procedimentos',
-  agendamento: '/agendamentos',
+  agendamento: '/agendamento',
   empresa: '/empresa',
   financeiro: '/financeiro',
 };
@@ -21,7 +21,7 @@ const ROUTES = {
     TUTOR: '/tutores',
     PET: '/pets',
     PROCEDIMENTO: '/procedimentos',
-    AGENDAMENTO: '/agendamentos',
+    AGENDAMENTO: '/agendamento',
     FINANCIAL: '/financeiro',
     COMPANY: '/empresa',
   },
