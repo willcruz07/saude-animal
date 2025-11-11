@@ -1,0 +1,103 @@
+@tailwind base;
+  @tailwind components;
+  @tailwind utilities;
+
+  @layer base {
+    :root {
+      --background: 240 5% 96%;
+      --foreground: 240 6% 10%;
+      --card: 240 5% 100%;
+      --card-foreground: 240 6% 10%;
+      --popover: 240 5% 100%;
+      --popover-foreground: 240 6% 10%;
+      --primary: 152 61% 40%;
+      --primary-foreground: 0 0% 100%;
+      --secondary: 240 5% 96%;
+      --secondary-foreground: 240 6% 10%;
+      --muted: 240 5% 96%;
+      --muted-foreground: 240 4% 46%;
+      --accent: 240 5% 96%;
+      --accent-foreground: 240 6% 10%;
+      --destructive: 0 84% 60%;
+      --destructive-foreground: 0 0% 100%;
+      --border: 240 6% 90%;
+      --input: 240 6% 90%;
+      --ring: 152 61% 40%;
+      --radius: 0.5rem;
+      --chart-1: 12 76% 61%;
+      --chart-2: 142 58% 39%;
+      --chart-3: 197 37% 24%;
+      --chart-4: 48 96% 53%;
+      --chart-5: 27 87% 67%;
+    }
+
+    .dark {
+      --background: 222.2 84% 4.9%;
+      --foreground: 210 40% 98%;
+      --card: 222.2 84% 4.9%;
+      --card-foreground: 210 40% 98%;
+      --popover: 222.2 84% 4.9%;
+      --popover-foreground: 210 40% 98%;
+      --primary: 142 70% 38%;
+      --primary-foreground: 0 0% 100%;
+      --secondary: 48 96% 53%;
+      --secondary-foreground: 222.2 47.4% 11.2%;
+      --muted: 217.2 32.6% 17.5%;
+      --muted-foreground: 215 20.2% 65.1%;
+      --accent: 142 30% 20%;
+      --accent-foreground: 210 40% 98%;
+      --destructive: 0 62.8% 30.6%;
+      --destructive-foreground: 210 40% 98%;
+      --border: 217.2 32.6% 17.5%;
+      --input: 217.2 32.6% 17.5%;
+      --ring: 142 70% 38%;
+      --chart-1: 220 70% 50%;
+      --chart-2: 142 60% 45%;
+      --chart-3: 30 80% 55%;
+      --chart-4: 280 65% 60%;
+      --chart-5: 340 75% 55%;
+    }
+  }
+
+  @layer base {
+    * {
+      @apply border-border;
+
+      ::-webkit-scrollbar {
+        width: 8px; 
+      }
+
+      ::-webkit-scrollbar-track {
+        background: #f1f1f1; 
+      }
+
+      ::-webkit-scrollbar-thumb {
+        background: hsl(var(--primary));
+        border-radius: 6px;
+      }
+
+      ::-webkit-scrollbar-thumb:hover {
+        background: #555; 
+      }
+
+      input:-webkit-autofill {
+        background-color: transparent !important;
+        -webkit-box-shadow: 0 0 0px 1000px transparent inset !important;
+        -webkit-background-clip: content-box 
+      }
+      
+      input:-moz-autofill {
+        background-color: transparent !important;
+        background-clip: content-box !important;
+      }
+      
+      input:-ms-autofill {
+        background-color: transparent !important;
+        background-clip: content-box !important;
+      }
+    }
+    
+    body {
+      @apply bg-background text-foreground;
+    }
+  }

@@ -1,0 +1,131 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 5% 96%;
+    --foreground: 240 6% 10%;
+    --card: 240 5% 100%;
+    --card-foreground: 240 6% 10%;
+    --popover: 240 5% 100%;
+    --popover-foreground: 240 6% 10%;
+    --primary: 152 61% 40%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 5% 96%;
+    --secondary-foreground: 240 6% 10%;
+    --muted: 240 5% 96%;
+    --muted-foreground: 240 4% 46%;
+    --accent: 240 5% 96%;
+    --accent-foreground: 240 6% 10%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 6% 90%;
+    --input: 240 6% 90%;
+    --ring: 152 61% 40%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    /* ... mantido para futura implementação do modo escuro */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Poppins', sans-serif;
+  }
+}
+
+@supports (height: 100dvh) {
+  .mobile-modal {
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+  }
+}
+
+@supports not (height: 100dvh) {
+  .mobile-modal {
+    height: calc(100vh - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important;
+    max-height: calc(100vh - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important;
+  }
+}
+
+@supports (-webkit-touch-callout: none) {
+  .mobile-modal {
+    height: calc(100vh - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important;
+    max-height: calc(100vh - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important;
+    position: fixed !important;
+  }
+}
+
+.mobile-fixed-button {
+  position: fixed !important;
+  bottom: 1rem !important;
+  right: 1rem !important;
+  z-index: 50 !important;
+  transform: translateZ(0) !important; /* Force hardware acceleration */
+  -webkit-transform: translateZ(0) !important;
+  backface-visibility: hidden !important;
+  -webkit-backface-visibility: hidden !important;
+}
+
+@supports (-webkit-touch-callout: none) {
+  .mobile-fixed-button {
+    position: fixed !important;
+    bottom: calc(1rem + env(safe-area-inset-bottom)) !important;
+    right: 1rem !important;
+    transform: translate3d(0, 0, 0) !important;
+    -webkit-transform: translate3d(0, 0, 0) !important;
+  }
+}
+
+.modal-open {
+  overflow: hidden !important;
+  position: fixed !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.mobile-modal {
+  overscroll-behavior: contain !important;
+}
+
+.modal-bottom-bar {
+  padding-bottom: env(safe-area-inset-bottom, 16px) !important;
+  transition: padding-bottom 0.3s;
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  z-index: 1050 !important;
+}
+
+@supports not (padding-bottom: env(safe-area-inset-bottom)) {
+  .modal-bottom-bar {
+    padding-bottom: 16px !important;
+  }
+}
+
+.full-viewport-height {
+  height: 100vh;
+  max-height: 100vh;
+}
+
+@supports (height: 100dvh) {
+  .full-viewport-height {
+    height: 100dvh;
+    max-height: 100dvh;
+  }
+}
+
+@supports not (height: 100dvh) {
+  .full-viewport-height {
+    height: calc(var(--vh, 1vh) * 100);
+    max-height: calc(var(--vh, 1vh) * 100);
+  }
+}
